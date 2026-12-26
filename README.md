@@ -1,10 +1,10 @@
 # Physiotherapie Musterfrau
 
 Beispielwebsite einer fiktiven Physiotherapiepraxis. Sie ist eine Referenz für den Webdesign-Service von
-[Hannes Schaletzky](https://hschaletzky.com) und zeigt bewusst genau das Paket „Website-Erstellung“: fünf Seiten in
+[Hannes Schaletzky](https://it-wart.de) (IT-Wart) und zeigt bewusst genau das Paket „Website-Erstellung“: fünf Seiten in
 einer Sprache plus Impressum und Datenschutz.
 
-**Live:** https://physio-musterfrau.hschaletzky.com
+**Live:** https://physio-musterfrau.it-wart.de
 
 ## Drei Designs, ein Inhalt
 
@@ -29,7 +29,7 @@ und merkt ihn sich (`localStorage`). Ohne JavaScript gilt Ruhepuls. Die Liste de
 - Bilder über `astro:assets` → AVIF/WebP in mehreren Größen, Schriften selbst gehostet (Fontsource)
 - Strikte Content Security Policy mit Hashes, kein Tracking, keine Cookies, keine Drittanbieter, keine Karte
 - Ausgeliefert von Caddy in einem schlanken Container, Deployment über das
-  [hschaletzky-infra](https://github.com/hannesschaletzky/hschaletzky-infra)-Repo
+  [it-wart-infra](https://github.com/it-wart/it-wart-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
 
 ## Entwicklung
 
@@ -57,11 +57,11 @@ Die Öffnungszeiten stehen zusätzlich für Suchmaschinen in `src/layouts/BaseLa
 
 Jeder Push auf `main` löst `.github/workflows/deploy.yml` aus:
 
-1. `astro check` und Bau des Docker-Images (amd64), Push nach `ghcr.io/hannesschaletzky/physio-musterfrau`
+1. `astro check` und Bau des Docker-Images (amd64), Push nach `ghcr.io/it-wart/physio-musterfrau`
 2. `ssh deploy@<server> deploy physio-musterfrau` → Der Server zieht das neue Image und startet den Container neu
 
 Benötigte Secrets (im Environment `production`): `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_KNOWN_HOSTS`.
-Details stehen im infra-Repo.
+Details stehen im it-wart-infra-Repo.
 
 ## Bildnachweise
 
