@@ -29,7 +29,7 @@ und merkt ihn sich (`localStorage`). Ohne JavaScript gilt Ruhepuls. Die Liste de
 - Bilder über `astro:assets` → AVIF/WebP in mehreren Größen, Schriften selbst gehostet (Fontsource)
 - Strikte Content Security Policy mit Hashes, kein Tracking, keine Cookies, keine Drittanbieter, keine Karte
 - Ausgeliefert von Caddy in einem schlanken Container, Deployment über das
-  [it-services-infra](https://github.com/it-wart/it-services-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
+  [it-services-infra](https://github.com/it-services-de/it-services-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
 
 ## Entwicklung
 
@@ -57,7 +57,7 @@ Die Öffnungszeiten stehen zusätzlich für Suchmaschinen in `src/layouts/BaseLa
 
 Jeder Push auf `main` löst `.github/workflows/deploy.yml` aus:
 
-1. `astro check` und Bau des Docker-Images (amd64), Push nach `ghcr.io/it-wart/physio-musterfrau`
+1. `astro check` und Bau des Docker-Images (amd64), Push nach `ghcr.io/it-services-de/physio-musterfrau`
 2. `ssh deploy@<server> deploy physio-musterfrau` → Der Server zieht das neue Image und startet den Container neu
 
 Benötigte Secrets (im Environment `production`): `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_KNOWN_HOSTS`.
